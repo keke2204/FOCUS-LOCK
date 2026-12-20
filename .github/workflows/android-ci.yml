@@ -74,7 +74,9 @@ jobs:
         run: |
           APK="$(find android/app/build/outputs/apk/release -name '*.apk' -print -quit)"
           test -n "$APK"
-          apksigner verify --verbose --print-certs "$APK"
+          APKSIGNER="$ANDROID_HOME/build-tools/35.0.0/apksigner"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" verify --verbose --print-certs "$APK"
 
       - name: Upload debug APK for testing only
         if: success()
