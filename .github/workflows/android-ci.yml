@@ -52,20 +52,11 @@ jobs:
         working-directory: android
         run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleRelease --stacktrace
 
-      - name: Upload debug APK
+      - name: Upload debug APK for testing only
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: focus-lock-debug-apk
           path: android/app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
-          retention-days: 14
-
-      - name: Upload release APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: focus-lock-release-apk-unsigned
-          path: android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
