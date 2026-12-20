@@ -2,36 +2,66 @@
 
 **Your time. Your rules. Zero distractions.**
 
-FOCUS LOCK is a local-first, privacy-preserving digital wellbeing and distraction-control mobile application.
+FOCUS LOCK is a local-first Android digital-wellbeing app designed to help people manage distracting-app usage, daily allowances, and focus sessions while keeping personal usage data on the device.
 
-## Repository Layout
+## Repository
 
-- `android/`: Production-oriented native Android implementation (Kotlin, Jetpack Compose, Material 3, Room, WorkManager, Android Keystore, `UsageStatsManager`, `AccessibilityService`).
-- `ios/`: Native SwiftUI + Apple Screen Time implementation (`FamilyControls`, `ManagedSettings`, `DeviceActivity`, `ManagedSettingsUI` extensions) with XcodeGen `project.yml`.
-- `documentation/`: Architecture, Security, Privacy, UI Guidelines, Test Plan, and Release Checklist.
+- **android/** — Native Android application built with Kotlin, Jetpack Compose, Room, WorkManager, Android Keystore, UsageStatsManager, and a foreground monitoring service.
+- **ios/** — iOS project source and assets. Building and signing require macOS, Xcode, and the applicable Apple entitlements.
+- **design/brand/** — Brand and interface assets.
+- **playstore-assets/** — Store listing assets.
+- **documentation/** — Architecture, security, privacy, testing, and release notes.
 
-## Android Build & Test Commands
+## Android requirements
 
-With JDK 21 and Android SDK configured (`android/local.properties`):
+- JDK 21 (the project compiles Java and Kotlin to JVM 21).
+- Android SDK Platform 35 and the Android SDK build tools installed.
+- Windows: use PowerShell and the checked-in Gradle wrapper. macOS/Linux: use the checked-in `gradlew` script.
+
+## Build and test
+
+From the repository root:
 
 ```powershell
 cd android
-.\gradlew.bat testDebugUnitTest :core:common:test
-.\gradlew.bat :app:lintDebug :app:assembleDebug :app:assembleRelease
+.\gradlew.bat testDebugUnitTest
+.\gradlew.bat lintDebug
+.\gradlew.bat assembleDebug
+.\gradlew.bat assembleRelease
 ```
 
-### Release Signing
+On macOS/Linux, replace `gradlew.bat` with `./gradlew`.
 
-`android/app/build.gradle.kts` reads release signing credentials from environment variables when present (never committed to source control):
+The GitHub Actions workflow runs unit tests, Android Lint, and debug/release assembly on pushes and pull requests. A green workflow means those CI tasks passed; it does not replace physical-device testing.
 
-- `FOCUSLOCK_KEYSTORE_PATH`
-- `FOCUSLOCK_KEYSTORE_PASSWORD`
-- `FOCUSLOCK_KEY_ALIAS`
-- `FOCUSLOCK_KEY_PASSWORD`
+## Android permissions and enforcement
 
-## Honest Platform & QA Notes
+FOCUS LOCK uses Android Usage Access and the special-use foreground monitor/overlay flow described in the app. Android may restrict background behaviour differently across manufacturers and OS versions. Users must grant the relevant permissions explicitly. Emergency and system apps are exempted by the enforcement logic.
 
-- **Android**: Unit tests, Robolectric UI tests, Lint, and R8 release packaging are verified locally on Windows. Physical-device QA items in `documentation/RELEASE_CHECKLIST.md` require an actual Android device.
-- **iOS**: Authored on Windows; generating `FocusLock.xcodeproj` (`xcodegen generate`), building, and testing require macOS/Xcode and Apple's approved `com.apple.developer.family-controls` entitlement.
-# FOCUS-LOCK
-FOCUS LOCK – A smart digital wellbeing and productivity app that helps users stay focused by limiting distracting apps, enforcing daily usage limits, and creating a distraction-free digital environment, built with privacy, precision, and productivity in mind.
+The repository contains an AccessibilityService implementation and its XML configuration, but the current app manifest does not register that service. It is not part of the active enforcement path in this version.
+
+## Privacy and security
+
+- Usage and configuration data are designed to remain local to the device.
+- The Android manifest does not request the INTERNET permission.
+- Release signing credentials must be supplied outside source control; never commit keystores, passwords, API tokens, or local.properties.
+- Review SECURITY.md and the release checklist before distributing builds.
+
+## Release signing
+
+The Android release build can be assembled unsigned for CI. To sign a release locally, configure the FOCUSLOCK_KEYSTORE_PATH, FOCUSLOCK_KEYSTORE_PASSWORD, FOCUSLOCK_KEY_ALIAS, and FOCUSLOCK_KEY_PASSWORD environment variables. Keep the keystore and values private.
+
+## Platform notes
+
+- **Android:** CI checks compilation, unit tests, lint, and APK assembly. Usage monitoring, overlays, reboot recovery, battery optimisation, and OEM-specific behaviour still require testing on physical devices.
+- **iOS:** Xcode project generation, compilation, simulator/device testing, signing, and Screen Time entitlement validation require macOS with Xcode and Apple's approved entitlements.
+
+## Project documentation
+
+- documentation/SECURITY.md
+- documentation/TEST_PLAN.md
+- documentation/RELEASE_CHECKLIST.md
+
+## Status
+
+This repository is under active development. Do not treat the project as production-certified until the automated checks pass and the physical-device release checklist is completed.
