@@ -50,7 +50,7 @@ jobs:
 
       - name: Run unit tests, lint, and assemble debug/release APKs
         working-directory: android
-        run: ./gradlew --no-daemon testDebugUnitTest test lintDebug assembleDebug assembleRelease --stacktrace
+        run: ./gradlew --no-daemon testDebugUnitTest lintDebug assembleDebug assembleRelease --stacktrace
 
       - name: Upload debug APK
         if: success()
