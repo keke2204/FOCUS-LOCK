@@ -38,4 +38,4 @@ FOCUS LOCK is designed as a **local-first, offline-capable** application with mi
 
 ## 5. Verification Status
 
-- Security controls are designed into `core/security` and `AndroidManifest.xml`; live device penetration/backup verification must be executed on a physical Android device or emulator during QA.
+- Security controls are designed into `core/security` and `AndroidManifest.xml`; live device penetration/backup verification must be executed on a physical Android device or emulator during QA. The repository's CI workflow runs automated build, unit-test, and lint tasks; it is not a penetration test.
