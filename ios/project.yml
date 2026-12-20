@@ -1,0 +1,49 @@
+name: FocusLock
+options:
+  bundleIdPrefix: com.focuslock
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+targets:
+  FocusLock:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/FocusLockApp.swift
+      - path: DesignSystem
+      - path: Features
+      - path: Services
+    entitlements:
+      path: App/FocusLock.entitlements
+    info:
+      path: App/Info.plist
+    dependencies:
+      - target: FocusLockDeviceActivityMonitor
+      - target: FocusLockShieldConfiguration
+  FocusLockDeviceActivityMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/DeviceActivityMonitorExtension.swift
+    entitlements:
+      path: App/FocusLock.entitlements
+    info:
+      path: Extensions/MonitorInfo.plist
+  FocusLockShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Extensions/ShieldConfigurationExtension.swift
+    entitlements:
+      path: App/FocusLock.entitlements
+    info:
+      path: Extensions/ShieldInfo.plist
+  FocusLockTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests/FocusLockTests.swift
+    dependencies:
+      - target: FocusLock

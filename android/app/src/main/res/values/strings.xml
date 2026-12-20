@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">FOCUS LOCK</string>
+    <string name="accessibility_service_label">FOCUS LOCK Foreground Guard</string>
+    <string name="accessibility_service_description">Detects when a restricted application enters the foreground so FOCUS LOCK can display your lock screen. Does not read screen text, messages, passwords, or keystrokes.</string>
+</resources>

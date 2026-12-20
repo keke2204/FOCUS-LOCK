@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FocusLock" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/focus_lock_bg</item>
+        <item name="android:statusBarColor">@color/focus_lock_bg</item>
+        <item name="android:navigationBarColor">@color/focus_lock_surface</item>
+    </style>
+    <color name="focus_lock_bg">#101211</color>
+    <color name="focus_lock_surface">#181D19</color>
+</resources>
