@@ -35,4 +35,3 @@ cd android
 - **iOS**: Authored on Windows; generating `FocusLock.xcodeproj` (`xcodegen generate`), building, and testing require macOS/Xcode and Apple's approved `com.apple.developer.family-controls` entitlement.
 # FOCUS-LOCK
 FOCUS LOCK – A smart digital wellbeing and productivity app that helps users stay focused by limiting distracting apps, enforcing daily usage limits, and creating a distraction-free digital environment, built with privacy, precision, and productivity in mind.
->>>>>>> 201add0a5fe6f0232ef9a6b8aa8f54c8e6f5a45a
