@@ -21,8 +21,8 @@ FOCUS LOCK is designed as a **local-first, offline-capable** application with mi
 ## 3. Android Component & Permission Hardening
 
 - **Exported Components**:
-  - Only `MainActivity` (`LAUNCHER`) and `BootCompletedReceiver` (system-protected `BOOT_COMPLETED` / `MY_PACKAGE_REPLACED` / `TIMEZONE_CHANGED`) are exposed where required by Android.
-  - `FocusLockAccessibilityService` is bound exclusively by `android.permission.BIND_ACCESSIBILITY_SERVICE` and never exported to arbitrary callers.
+  - `MainActivity` is the exported launcher activity. `BootCompletedReceiver`, `FocusLockMonitorService`, `RestrictionActivity`, and `FileProvider` are non-exported.
+  - The repository contains a `FocusLockAccessibilityService` class and XML config, but the current app manifest does not declare the service. It is not active in this version and must not be described as enabled.
   - `RestrictionActivity` is `exported="false"` and launched exclusively by internal enforcement components.
   - `FileProvider` for data export uses scoped `cacheDir/exports/` paths with `grantUriPermissions="true"` and `exported="false"`.
 - **Backup & Data Extraction**:
@@ -31,7 +31,7 @@ FOCUS LOCK is designed as a **local-first, offline-capable** application with mi
 ## 4. Honest Limitations & Threat Model
 
 - **Not Tamper-Proof Against Device Owner / Root / OS Settings**:
-  - A standard consumer app on unprivileged Android cannot block a user from opening Android System Settings to force-stop the app, revoke Usage Access, disable Accessibility Service, or uninstall FOCUS LOCK.
+  - A standard consumer app on unprivileged Android cannot block a user from opening Android System Settings to force-stop the app, revoke Usage Access or overlay permission, force-stop the app, or uninstall FOCUS LOCK.
   - When a permission is revoked or enforcement stops, FOCUS LOCK transitions honestly to `PERMISSION_REQUIRED` or `RECOVERY_REQUIRED` instead of falsely claiming protection is active.
 - **Emergency Access Priority**:
   - System Phone/Dialer, Emergency SOS, and system UI packages are never restricted by FOCUS LOCK.
